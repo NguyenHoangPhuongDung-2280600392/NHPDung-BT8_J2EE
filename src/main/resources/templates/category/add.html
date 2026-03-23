@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"
+xmlns:th="http://www.thymeleaf.org"
+xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+layout:decorate="~{_layout}">
+
+<head>
+<meta charset="UTF-8">
+<title>Add Category</title>
+</head>
+
+<body>
+
+<div layout:fragment="content">
+
+<h2>Add Category</h2>
+
+<form th:action="@{/categories/save}" th:object="${category}" method="post">
+
+<div class="form-group">
+    <label>Name</label>
+    <input type="text" th:field="*{name}" class="form-control" th:classappend="${#fields.hasErrors('name')} ? 'is-invalid'">
+    <div class="invalid-feedback" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+</div>
+
+<button type="submit" class="btn btn-primary">Save Category</button>
+<a th:href="@{/categories}" class="btn btn-secondary">Cancel</a>
+
+</form>
+
+</div>
+
+</body>
+
+</html>

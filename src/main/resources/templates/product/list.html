@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"
+xmlns:th="http://www.thymeleaf.org"
+xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+layout:decorate="~{_layout}">
+
+<head>
+<meta charset="UTF-8">
+</head>
+
+<body>
+
+<div layout:fragment="content">
+
+<a th:href="@{/products/add}" class="btn btn-primary" sec:authorize="hasRole('ADMIN')">Create New Product</a>
+
+<table class="table table-striped">
+
+<thead>
+<tr>
+<th>#</th>
+<th>Name</th>
+<th>Image</th>
+<th>Price</th>
+<th>Category</th>
+<th sec:authorize="hasRole('ADMIN')"></th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr th:each="product : ${products}">
+<td th:text="${product.id}"></td>
+
+<td th:text="${product.name}"></td>
+
+<td>
+<img height="120" width="150" th:src="${product.image}">
+</td>
+
+<td th:text="${product.price}"></td>
+
+<td th:text="${product.category != null ? product.category.name : ''}"></td>
+
+<td sec:authorize="hasRole('ADMIN')">
+
+<a th:href="@{/products/edit/{id}(id=${product.id})}"
+class="btn btn-secondary">Edit</a>
+
+<a th:href="@{/products/delete/{id}(id=${product.id})}"
+class="btn btn-danger">Delete</a>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</body>
+</html>
