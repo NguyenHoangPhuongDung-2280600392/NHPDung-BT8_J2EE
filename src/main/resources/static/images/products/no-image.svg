@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200" viewBox="0 0 300 200">
+  <rect width="300" height="200" rx="18" fill="#6b7280"/>
+  <circle cx="48" cy="48" r="20" fill="rgba(255,255,255,0.25)"/>
+  <text x="150" y="96" text-anchor="middle" font-size="24" font-family="Arial, sans-serif" fill="white">No Image</text>
+  <text x="150" y="126" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" fill="white">Product preview unavailable</text>
+</svg>

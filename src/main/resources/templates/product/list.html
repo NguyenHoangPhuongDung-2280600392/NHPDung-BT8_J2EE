@@ -13,10 +13,47 @@ layout:decorate="~{_layout}">
 
 <div layout:fragment="content">
 
-<a th:href="@{/products/add}" class="btn btn-primary" sec:authorize="hasRole('ADMIN')">Create New Product</a>
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+    <form th:action="@{/products}" method="get" class="row g-2 align-items-end flex-grow-1">
+        <div class="col-md-3">
+            <label class="form-label">Keyword</label>
+            <input type="text" name="keyword" class="form-control" placeholder="Nhập tên sản phẩm..." th:value="${keyword}">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Category</label>
+            <select name="categoryId" class="form-select">
+                <option value="">-- Tất cả category --</option>
+                <option th:each="c : ${categories}"
+                        th:value="${c.id}"
+                        th:text="${c.name}"
+                        th:selected="${selectedCategoryId != null and selectedCategoryId == c.id}"></option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">Sort</label>
+            <select name="sort" class="form-select">
+                <option value="asc" th:selected="${sort == 'asc'}">Giá tăng dần</option>
+                <option value="desc" th:selected="${sort == 'desc'}">Giá giảm dần</option>
+            </select>
+        </div>
+        <div class="col-md-3 d-flex gap-2">
+            <button type="submit" class="btn btn-outline-primary">Apply</button>
+            <a th:href="@{/products}" class="btn btn-outline-secondary">Clear</a>
+        </div>
+    </form>
 
-<table class="table table-striped">
+    <a th:href="@{/products/add}" class="btn btn-primary" sec:authorize="hasRole('ADMIN')">Create New Product</a>
+</div>
 
+<div class="mb-2 text-muted">
+    Mỗi trang hiển thị <strong>5</strong> sản phẩm.
+</div>
+
+<div th:if="${#lists.isEmpty(products)}" class="alert alert-info">
+    Không tìm thấy sản phẩm phù hợp.
+</div>
+
+<table class="table table-striped align-middle">
 <thead>
 <tr>
 <th>#</th>
@@ -24,40 +61,51 @@ layout:decorate="~{_layout}">
 <th>Image</th>
 <th>Price</th>
 <th>Category</th>
-<th sec:authorize="hasRole('ADMIN')"></th>
+<th>Cart</th>
+<th sec:authorize="hasRole('ADMIN')">Manage</th>
 </tr>
 </thead>
 
 <tbody>
-
 <tr th:each="product : ${products}">
 <td th:text="${product.id}"></td>
-
 <td th:text="${product.name}"></td>
-
 <td>
-<img height="120" width="150" th:src="${product.image}">
+    <img height="120" width="150"
+         th:attr="src=${product.image}"
+         onerror="this.src='/images/products/no-image.svg'">
 </td>
-
 <td th:text="${product.price}"></td>
-
 <td th:text="${product.category != null ? product.category.name : ''}"></td>
-
-<td sec:authorize="hasRole('ADMIN')">
-
-<a th:href="@{/products/edit/{id}(id=${product.id})}"
-class="btn btn-secondary">Edit</a>
-
-<a th:href="@{/products/delete/{id}(id=${product.id})}"
-class="btn btn-danger">Delete</a>
-
+<td>
+    <form th:action="@{/cart/add/{id}(id=${product.id})}" method="post" class="d-flex gap-2">
+        <input type="number" name="quantity" min="1" value="1" class="form-control" style="width: 80px;">
+        <button type="submit" class="btn btn-sm btn-success">Add to Cart</button>
+    </form>
 </td>
-
+<td sec:authorize="hasRole('ADMIN')">
+    <a th:href="@{/products/edit/{id}(id=${product.id})}" class="btn btn-secondary btn-sm">Edit</a>
+    <a th:href="@{/products/delete/{id}(id=${product.id})}" class="btn btn-danger btn-sm">Delete</a>
+</td>
 </tr>
-
 </tbody>
-
 </table>
+
+<div th:if="${productPage.totalPages > 0}" class="d-flex justify-content-between align-items-center mt-3">
+    <a th:if="${productPage.hasPrevious()}" class="btn btn-outline-primary"
+       th:href="@{/products(page=${productPage.number - 1}, keyword=${keyword}, categoryId=${selectedCategoryId}, sort=${sort})}">
+        Previous
+    </a>
+    <span th:unless="${productPage.hasPrevious()}" class="btn btn-outline-secondary disabled">Previous</span>
+
+    <span>Page <strong th:text="${productPage.number + 1}"></strong> / <strong th:text="${productPage.totalPages}"></strong></span>
+
+    <a th:if="${productPage.hasNext()}" class="btn btn-outline-primary"
+       th:href="@{/products(page=${productPage.number + 1}, keyword=${keyword}, categoryId=${selectedCategoryId}, sort=${sort})}">
+        Next
+    </a>
+    <span th:unless="${productPage.hasNext()}" class="btn btn-outline-secondary disabled">Next</span>
+</div>
 
 </div>
 

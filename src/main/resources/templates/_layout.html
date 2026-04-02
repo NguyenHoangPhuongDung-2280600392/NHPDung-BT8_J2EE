@@ -21,6 +21,7 @@ xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <a class="navbar-brand" th:href="@{/products}">Home</a>
 <a class="navbar-brand" th:href="@{/products}">Products</a>
 <a class="navbar-brand" th:href="@{/categories}">Categories</a>
+<a class="navbar-brand" th:href="@{/cart}">Cart (<span th:text="${cartItemCount}">0</span>)</a>
 </div>
 
 <div style="color: white; margin-right: 40px;">

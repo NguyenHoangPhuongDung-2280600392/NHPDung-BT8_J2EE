@@ -22,9 +22,11 @@ public class Product {
     @Column(nullable = false)
     private long price;
 
-    @Column(length = 200)
+    @Size(max = 1000, message = "Link ảnh không được vượt quá 1000 ký tự")
+    @Column(length = 1000)
     private String image;
 
+    @NotNull(message = "Vui lòng chọn danh mục")
     @ManyToOne
     @JoinColumn(name = "category_id", nullable = false)
     private Category category;

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"
+xmlns:th="http://www.thymeleaf.org"
+xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+layout:decorate="~{_layout}">
+
+<head>
+<meta charset="UTF-8">
+<title>Shopping Cart</title>
+</head>
+
+<body>
+<div layout:fragment="content" class="container mt-4">
+    <h2 class="mb-3">Shopping Cart</h2>
+
+    <div th:if="${#lists.isEmpty(cartItems)}" class="alert alert-info">
+        Giỏ hàng đang trống.
+    </div>
+
+    <div th:if="${!#lists.isEmpty(cartItems)}">
+        <table class="table table-bordered align-middle">
+            <thead>
+            <tr>
+                <th>Image</th>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Subtotal</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="item : ${cartItems}">
+                <td><img th:attr="src=${item.image}" onerror="this.src='/images/products/no-image.svg'" width="100" height="80"></td>
+                <td th:text="${item.productName}"></td>
+                <td th:text="${item.price}"></td>
+                <td>
+                    <form th:action="@{/cart/update}" method="post" class="d-flex gap-2">
+                        <input type="hidden" name="productId" th:value="${item.productId}">
+                        <input type="number" name="quantity" min="0" th:value="${item.quantity}" class="form-control" style="width: 90px;">
+                        <button type="submit" class="btn btn-sm btn-primary">Update</button>
+                    </form>
+                </td>
+                <td th:text="${item.subtotal}"></td>
+                <td>
+                    <a th:href="@{/cart/remove/{id}(id=${item.productId})}" class="btn btn-sm btn-danger">Remove</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+        <div class="alert alert-secondary">
+            <strong>Total quantity:</strong> <span th:text="${totalQuantity}"></span>
+            <br>
+            <strong>Total amount:</strong> <span th:text="${totalAmount}"></span>
+        </div>
+    </div>
+
+    <a th:href="@{/products}" class="btn btn-outline-secondary">Continue Shopping</a>
+</div>
+</body>
+</html>
